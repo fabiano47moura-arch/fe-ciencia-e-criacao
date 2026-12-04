@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fé, Ciência e Criação</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0b1120">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#070a12;color:#fff}
+header{padding:24px 18px 10px;text-align:center}
+header h1{font-size:26px;margin:0;line-height:1.2}
+header h1 span{color:#facc15}
+header p{color:#cbd5e1;font-size:14px}
+.search{margin:16px;padding:0 16px}
+.search input{width:100%;padding:14px;border-radius:14px;border:0;background:#111827;color:#fff;font-size:16px;outline:none}
+.card{margin:12px 16px;background:#111827;border:1px solid #1f2937;border-radius:18px;padding:16px}
+.card h2{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:#cbd5e1;font-size:14px;line-height:1.5}
+.btn{margin-top:12px;width:100%;padding:13px;border:0;border-radius:12px;background:#facc15;font-weight:bold;font-size:16px}
+.btn2{background:#1f2937;color:#fff}
+footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>Fé, Ciência <span>e Criação</span></h1>
+<p>Estudos Bíblicos em Áudio • Fabiano Moura</p>
+<p>📖 “No princípio criou Deus os céus e a terra.” - Gênesis 1:1</p>
+</header>
+<div style="text-align:center;padding:0 16px"><a href="audio.html" style="display:block;background:#facc15;color:#000;padding:14px;border-radius:12px;font-weight:bold;text-decoration:none;font-size:16px">🎧 EM ÁUDIO - OUVIR ESTUDOS</a></div>
+<div class="search"><input id="busca" placeholder="🔍 Buscar estudo..." oninput="filtrar()"></div>
+<div id="lista"></div>
+<footer>Fé, Ciência e Criação • 2026<br>Feito para edificar sua fé</footer>
+<script>
+const estudos=[
+{t:"1. No Princípio Criou Deus",d:"Gênesis 1:1 • A origem do universo, o poder da Palavra e o propósito da criação.",a:"Estudo 1: Deus criou tudo com propósito. Você não é um acidente, você é criação de Deus, feito à imagem dEle."},
+{t:"2. A Criação em 6 Dias",d:"Gênesis 1 • Cada dia da criação revela ordem, beleza e inteligência do Criador.",a:"Estudo 2: A criação mostra que Deus é organizado. Do caos Ele fez ordem. Ele pode fazer o mesmo na sua vida hoje."},
+{t:"3. O Dilúvio e a Arca de Noé",d:"Gênesis 6-8 • Juízo, graça e salvação. A arca aponta para Cristo.",a:"Estudo 3: Noé creu mesmo sem ver chuva. Fé é obedecer a Deus mesmo quando ninguém entende. A arca é Jesus, nosso refúgio."},
+{t:"4. Ciência Confirma a Bíblia?",d:"Arqueologia, DNA e o Universo • A fé não tem medo da ciência.",a:"Estudo 4: A verdadeira ciência confirma a Bíblia. Quanto mais descobrimos, mais vemos a digital do Criador em tudo."},
+{t:"5. Adão, Eva e a Queda",d:"Gênesis 3 • O pecado entrou, mas Deus já tinha um plano de resgate.",a:"Estudo 5: Deus não desistiu de nós. Mesmo depois da queda, Ele prometeu um Salvador. Esse Salvador é Jesus."}
+];
+function render(filtro=""){
+  const div=document.getElementById('lista');
+  div.innerHTML="";
+  estudos.map((e,idx)=>({e:e,idx:idx})).filter(obj=>obj.e.t.toLowerCase().includes(filtro.toLowerCase())).forEach((obj)=>{
+    const e=obj.e; const i=obj.idx;
+    div.innerHTML+=`<div class="card"><h2>${e.t}</h2><p>${e.d}</p><button class="btn" onclick="ouvir(${i})">▶ Ouvir Estudo em Áudio</button><button class="btn btn2" onclick="ler(${i})">📖 Ler Resumo</button><p id="texto-${i}" style="display:none;margin-top:10px">${e.a}</p></div>`;
+  });
+}
+function ouvir(i){
+  const u=new SpeechSynthesisUtterance(estudos[i].a);
+  u.lang='pt-BR'; u.rate=0.95;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+function ler(i){ const el=document.getElementById('texto-'+i); el.style.display=el.style.display=='none'?'block':'none'; }
+function filtrar(){ render(document.getElementById('busca').value); }
+render();
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js'); }
+</script>
+</body>
+</html>
